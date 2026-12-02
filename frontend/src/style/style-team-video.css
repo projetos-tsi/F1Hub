@@ -35,9 +35,20 @@
 .team-button[data-team-video] > img,
 .team-button[data-team-video]::after { z-index: 2; }
 
+/* Com o vídeo por trás, escudos escuros (ex.: McLaren, preto) se perdiam:
+   leve contorno luminoso no escudo enquanto o vídeo toca. */
+.team-card[data-team-video] > img { transition: transform .3s ease, filter .35s ease; }
+.team-button[data-team-video] > img { transition: transform .35s ease, filter .35s ease; }
+.team-card.is-playing > img,
+.team-button.is-playing > img {
+    filter: drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.45));
+}
 
-.team-card[data-team-video]:focus-visible,
-.team-button[data-team-video]:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Contorno de foco do teclado: branco sobre o fundo escuro da seção da home,
+   carbono sobre o fundo claro da página Equipes (branco ali ficava invisível). */
+.team-card[data-team-video]:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.team-button[data-team-video]:focus-visible { outline: 3px solid var(--carbon, #1f1f1f); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
     .team-card .team-video,

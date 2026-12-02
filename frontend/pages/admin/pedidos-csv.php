@@ -34,11 +34,21 @@ $file = 'pedidos-f1hub-' . date('Y-m-d') . ($status ? "-{$status}" : '') . '.csv
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="' . $file . '"');
 
+/**
+ * Uma linha do CSV. O escape é informado de forma explícita e vazio (padrão RFC 4180: aspas
+ * dentro do texto são duplicadas, como o Excel espera). Sem ele, o PHP 8.4+ registra aviso de
+ * "deprecated" a cada exportação.
+ */
+function csv_row($handle, array $fields): void
+{
+    fputcsv($handle, $fields, ';', '"', '');
+}
+
 $out = fopen('php://output', 'wb');
 fwrite($out, "\xEF\xBB\xBF");
-fputcsv($out, ['Pedido', 'Data', 'Situação', 'Cliente', 'E-mail', 'Itens', 'Cidade', 'UF', 'Subtotal (R$)', 'Desconto PIX (R$)', 'Total (R$)', 'Pagamento'], ';');
+csv_row($out, ['Pedido', 'Data', 'Situação', 'Cliente', 'E-mail', 'Itens', 'Cidade', 'UF', 'Subtotal (R$)', 'Desconto PIX (R$)', 'Total (R$)', 'Pagamento']);
 foreach ($orders as $order) {
-    fputcsv($out, [
+    csv_row($out, [
         (int) $order['id'],
         View::dateTime($order['created_at']),
         Order::STATUSES[$order['status']] ?? $order['status'],
@@ -51,6 +61,6 @@ foreach ($orders as $order) {
         $money($order['discount_cents']),
         $money($order['total_cents']),
         'PIX (simulado)',
-    ], ';');
+    ]);
 }
 fclose($out);

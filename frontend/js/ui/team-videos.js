@@ -49,10 +49,13 @@ function bindCard(card) {
     };
 
     card.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') start(); });
-    card.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') stop(); });
+    // Só para se o card também não estiver com o foco do teclado (e vice-versa no blur).
+    card.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse' && !card.matches(':focus-visible')) stop();
+    });
     // Teclado: Tab até o card também mostra o vídeo.
     card.addEventListener('focus', () => { if (card.matches(':focus-visible')) start(); });
-    card.addEventListener('blur', stop);
+    card.addEventListener('blur', () => { if (!card.matches(':hover')) stop(); });
 }
 
 export function initTeamVideoHover() {
