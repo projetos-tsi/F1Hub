@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/img/f1hub-logo.gif" alt="Logo animado do F1 Hub" width="600">
+</p>
+
 # F1 Hub 🏎️
 
 Projeto Integrador do curso de **Tecnologia em Sistemas para Internet (Senac)**.
@@ -5,6 +9,16 @@ Projeto Integrador do curso de **Tecnologia em Sistemas para Internet (Senac)**.
 O **F1 Hub** é um e-commerce de produtos das equipes de Fórmula 1 (camisetas, polos, moletons, jaquetas, blusas e bonés) com um **serviço de assinatura mensal — a F1Hub Box**: o cliente escolhe um plano e a equipe favorita e recebe todo mês uma caixa com mimos colecionáveis.
 
 > Projeto acadêmico: os pagamentos são **simulados** (PIX com 5% de desconto). Nenhum valor é cobrado.
+
+## Sobre o projeto
+
+**Problema.** Fãs de Fórmula 1 no Brasil encontram os produtos das equipes espalhados em lojas diferentes, sem um lugar que reúna todas as equipes, filtros por piloto e uma forma recorrente de colecionar itens da equipe favorita.
+
+**Público-alvo.** Torcedores e colecionadores de Fórmula 1, de iniciantes a fãs antigos, que compram pelo celular ou pelo computador.
+
+**Objetivo.** Oferecer uma loja única com os produtos das 5 equipes (Ferrari, Mercedes, Red Bull, McLaren e Williams) e o serviço contratado F1Hub Box. A equipe da loja gerencia catálogo, planos, pedidos e assinaturas pela área administrativa.
+
+Detalhes em [`docs/PROJECT_DEFINITION.md`](docs/PROJECT_DEFINITION.md) e [`docs/IDENTIDADE_VISUAL.md`](docs/IDENTIDADE_VISUAL.md).
 
 ## Requisitos do projeto final
 
@@ -58,7 +72,7 @@ Publicação em uma hospedagem online (e por que o GitHub Pages não serve para 
 
 | Perfil | Como acessar |
 |---|---|
-| Administrador | `admin@f1hub.test` / `F1HubAdmin2026` → abre o painel do admin |
+| Administrador | `admin@f1hub.test` (a senha é exibida ao final do `instalar.php`) → abre o painel do admin |
 | Cliente | Crie uma conta em "Criar conta" |
 
 ## Tecnologias
@@ -93,8 +107,18 @@ Senhas só como hash · consultas com *prepared statements* · token CSRF em tod
 
 ## Equipe
 
-Felipe Santana, Douglas Saragoza, Matheus Almeida e Murilo Calixto.
+| Integrante | Cargo | Responsabilidade principal |
+|---|---|---|
+| Matheus de Almeida Firmino | Project Management Lead | Gestão do projeto, Trello e entregas |
+| Felipe Santana Alencar | Design Lead | Figma, identidade visual e protótipo |
+| Murilo de Oliveira Calixto | Front-end Lead | Interfaces em HTML, CSS e JavaScript |
+| Douglas Saragoza da Silva | Back-end Lead | PHP, API, banco MySQL e CRUD |
+
+## Gestão e links
+
+- Repositório: [github.com/projetos-tsi/F1Hub](https://github.com/projetos-tsi/F1Hub)
+- Board no Trello (Backlog, Doing, Blocking e Done): [F1 Hub — Projeto Integrador](https://trello.com/b/mB8FczLA/f1-hub-projeto-integrador)
 
 ## Status
 
-✅ Funcionalidades do projeto final concluídas (autenticação, admin com CRUDs, loja integrada ao banco, pedidos e assinatura).
+✅ Funcionalidades do projeto final concluídas (autenticação, admin com CRUDs, loja integrada ao banco, pedidos e assinatura). Restam o relatório de testes e a apresentação final.
